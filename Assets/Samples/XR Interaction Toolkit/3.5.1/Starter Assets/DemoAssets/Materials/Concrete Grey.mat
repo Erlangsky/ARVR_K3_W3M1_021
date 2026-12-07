@@ -51,7 +51,11 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
         m_Texture: {fileID: 0}
+<<<<<<< HEAD
         m_Scale: {x: 1, y: 1}
+=======
+        m_Scale: {x: 0.25, y: 0.5}
+>>>>>>> e58755a57c4a73075df76be9c13f5ae9f239a9f2
         m_Offset: {x: 0, y: 0}
     - _DetailMask:
         m_Texture: {fileID: 0}
