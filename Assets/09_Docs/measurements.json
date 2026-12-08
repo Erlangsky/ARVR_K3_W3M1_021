@@ -1,0 +1,50 @@
+{
+    "textures": [
+        {
+            "asset": "Assets/04_Model/ConcreteFloor_4K/textures/concrete_floor_diff_4k.jpg",
+            "beforeWidth": 4096,
+            "beforeHeight": 4096,
+            "beforeBytes": 11185720,
+            "afterWidth": 1024,
+            "afterHeight": 1024,
+            "afterBytes": 699960
+        },
+        {
+            "asset": "Assets/04_Model/ConcreteFloor_4K/textures/concrete_floor_nor_gl_4k.jpg",
+            "beforeWidth": 4096,
+            "beforeHeight": 4096,
+            "beforeBytes": 22370544,
+            "afterWidth": 1024,
+            "afterHeight": 1024,
+            "afterBytes": 1399024
+        },
+        {
+            "asset": "Assets/04_Model/ConcreteFloor_4K/textures/concrete_floor_arm_4k.jpg",
+            "beforeWidth": 4096,
+            "beforeHeight": 4096,
+            "beforeBytes": 11185720,
+            "afterWidth": 1024,
+            "afterHeight": 1024,
+            "afterBytes": 699960
+        },
+        {
+            "asset": "Assets/04_Model/Kenney_Factory_Kit/Textures/colormap.png",
+            "beforeWidth": 512,
+            "beforeHeight": 512,
+            "beforeBytes": 175672,
+            "afterWidth": 256,
+            "afterHeight": 256,
+            "afterBytes": 44600
+        }
+    ],
+    "audioBefore": "Stereo 44.1 kHz, Vorbis q0.7 (runtime ~0.6 KB)",
+    "audioAfter": "Mono (forceToMono), Vorbis q0.7 (runtime ~0.6 KB)",
+    "audioBeforeBytes": 646,
+    "audioAfterBytes": 646,
+    "audioOriginalBytes": 5788,
+    "particleBefore": "Rate over Time 20, Max Particles 50",
+    "particleAfter": "Rate over Time 10, Max Particles 25",
+    "sharedMaterialNote": "3 instance PREF_Cog_Spin + 3 model Kenney memakai material bersama MAT_Kenney_Colormap",
+    "colliderNote": "Prop baru memakai BoxCollider (bukan MeshCollider)",
+    "stamp": "2026-12-08 12:13:34"
+}
