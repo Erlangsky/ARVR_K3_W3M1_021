@@ -114,3 +114,8 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Laporan PDF/HTML hasil generate (draft; laporan final ada di Assets/09_Docs)
+/Tools/laporan/build/
+/Tools/
+~$*

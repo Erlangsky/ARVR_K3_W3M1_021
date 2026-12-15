@@ -8,9 +8,11 @@ lisensi, tabel optimasi terukur, dan cara mendemonstrasikannya.
 
 ## 1. Ringkasan
 
-Pekerjaan dilakukan pada scene `SCN_IndustrialMedia` dengan menambahkan area
-pameran baru bernama **`SHOWCASE_IndustrialMedia`** di tengah area mesin
-Produksi (world `(30.5, 1, 16)`), berisi:
+Pekerjaan dilakukan pada scene `SCN_IndustrialMedia` dengan menambahkan **pulau
+demonstrasi terpisah** dari gedung pabrik. Area pameran **`SHOWCASE_IndustrialMedia`**
+berada di world `(50, 1, 16)`, sedangkan **`START_POINT`** berada di dek sendiri
+world `(62, 1, 16)` - terpisah sekitar 4 m dari tepi pulau demo, sehingga
+perjalanan "titik awal -> teleport -> area demonstrasi" terasa nyata. Isi pulau:
 
 | Objek | Jenis | Keterangan |
 |---|---|---|
@@ -55,7 +57,7 @@ Assets/
 │   ├── ANM_Cog_Spin.anim
 │   └── CTRL_Cog_Spin.controller
 ├── 07_Images/RT_IndustrialVideo.renderTexture
-└── 09_Docs/README_LATIHAN_M09.md  + measurements.json
+└── 09_Docs/M09/README_LATIHAN_M09.md  + measurements.json
 ```
 
 ---
@@ -83,7 +85,7 @@ Assets/
 
 Pengukuran dilakukan otomatis oleh `Assets/Editor/LatihanM09Builder.cs`
 menggunakan `Profiler.GetRuntimeMemorySizeLong` pada tekstur yang sudah
-diimpor, dan disimpan di `Assets/09_Docs/measurements.json`.
+diimpor, dan disimpan di `Assets/09_Docs/M09/measurements.json`.
 
 | # | Aset | Sebelum (4096 / asli) | Sesudah (optimasi) | Penghematan memori |
 |---|---|---|---|---|
@@ -110,22 +112,57 @@ Optimasi tambahan (non-tekstur):
 
 ## 5. Hierarki & Penamaan
 
-Root baru di scene:
+Area demonstrasi kini menjadi **root tersendiri** (`DEMO_LATIHAN_M09`), terpisah
+dari `ENVIRONMENT` milik pabrik:
 
 ```
-SCREEN_3DLocalVideo           (root, layar video 3D)
-SHOWCASE_IndustrialMedia      (root, area pameran)
-├── PAD_ConcreteFloor_4K
-├── MDL_Kenney_Conveyor
-├── MDL_Kenney_Machine
-├── MDL_Kenney_RobotArm
-├── PREF_Cog_Spin_01
-├── PREF_Cog_Spin_02
-├── PREF_Cog_Spin_03
-├── PROP_Grab_Cog
-├── AUDIO_3D_Mechanical
-└── LGT_Showcase
+DEMO_LATIHAN_M09                     (root terpisah, world origin)
++-- AREA_DEMONSTRASI                 (pulau demo di world 50, 1, 16)
+|   +-- SHOWCASE_IndustrialMedia
+|   |   +-- GROUP_Structure
+|   |   |   +-- PAD_ConcreteFloor_4K       (12 x 9 m, TeleportationArea)
+|   |   +-- GROUP_Models
+|   |   |   +-- MDL_Kenney_Conveyor
+|   |   |   +-- MDL_Kenney_Machine
+|   |   |   +-- MDL_Kenney_RobotArm
+|   |   |   +-- PREF_Cog_Spin_01
+|   |   |   +-- PREF_Cog_Spin_02
+|   |   |   +-- PREF_Cog_Spin_03
+|   |   +-- GROUP_TextureDisplay           (galeri, 4.6 m di barat panggung)
+|   |   |   +-- PANEL_TextureBackdrop
+|   |   |   +-- POST_TextureBackdrop_L / _R
+|   |   |   +-- BOARD_ConcreteBase
+|   |   |   +-- BOARD_ConcreteNormal
+|   |   |   +-- BOARD_KenneyColormap
+|   |   |   +-- LBL_TextureTitle / LBL_ConcreteBase / LBL_ConcreteNormal / LBL_KenneyColormap
+|   |   +-- GROUP_Interactables
+|   |   |   +-- PROP_Grab_Cog
+|   |   +-- GROUP_Audio
+|   |   |   +-- AUDIO_3D_Mechanical
+|   |   +-- GROUP_Lighting
+|   |   |   +-- LGT_Showcase
+|   |   +-- GROUP_Video
+|   |       +-- SCREEN_3DLocalVideo
+|   +-- SIGN_AreaDemonstrasi
+|   +-- TELEPORT_DemoAnchor
++-- START_POINT                       (dek start terpisah di world 62, 1, 16)
+    +-- PAD_StartPlatform             (dek beton 4 x 4 m + TeleportationArea)
+    +-- PAD_StartPoint
+    +-- SIGN_StartPoint
+    +-- TELEPORT_StartAnchor
 ```
+
+Jarak tepi pulau demo (x = 56) ke dek start (x = 60) adalah 4 m, sehingga
+keduanya terpisah dan pemain benar-benar melakukan teleport antar-area.
+Di dalam pulau demo, panggung model dan galeri texture juga dipisahkan
+(galeri 4.6 m di sisi barat panggung) dengan jarak antar papan 1.5 m agar
+label tidak saling menimpa.
+
+`PAD_ConcreteFloor_4K`, `PAD_StartPlatform`, `PAD_StartPoint`, dan lantai
+`AREA1`-`AREA11` memakai komponen `TeleportationArea`. `TELEPORT_DemoAnchor`
+dan `TELEPORT_StartAnchor` adalah prefab *Teleport Anchor* bawaan XR
+Interaction Toolkit, sehingga pemain dapat berpindah titik awal <-> area
+demonstrasi.
 
 Konvensi penamaan yang dipakai konsisten dengan isi proyek:
 
@@ -142,37 +179,55 @@ Konvensi penamaan yang dipakai konsisten dengan isi proyek:
 | `AUDIO_` | Sumber audio |
 | `LGT_` | Lampu |
 | `SCREEN_` | Layar video |
+| `GROUP_` | Grup pengelompokan hierarki |
+| `AREA_` / `SIGN_` / `PAD_` / `BOARD_` / `LBL_` | Penanda area, papan, alas, panel texture, label |
 
-Tidak ada lagi objek bernama generik seperti `Plane` untuk layar; sudah
-di-rename menjadi `SCREEN_3DLocalVideo`.
+Tidak ada lagi objek bernama generik seperti `Plane` atau `Cube` untuk objek
+pameran; semuanya sudah diberi nama sesuai fungsi.
 
 ---
 
 ## 6. Cara Mendemonstrasikan
 
-1. Buka `Assets/00_Scenes/SCN_IndustrialMedia.unity`.
-2. Tekan **Play**. Rig aktif adalah `XR Origin (XR Rig)` dengan
-   `XR Interaction Simulator` (kontrol keyboard/mouse di Game view).
-3. **Model eksternal & prefab berulang** — lihat area `SHOWCASE_IndustrialMedia`
-   di tengah ruang Produksi: conveyor, mesin, robot arm, dan 3 roda gigi
-   (`PREF_Cog_Spin_01..03`) yang berputar.
-4. **Material bertekstur** — lantai pameran memakai beton 4K dengan normal map;
-   model Kenney memakai palette `colormap.png`.
-5. **Audio 3D** — dekatkan/jauhkan kamera dari `AUDIO_3D_Mechanical`; volume
+1. Buka `Assets/00_Scenes/SCN_IndustrialMedia.unity` lalu tekan **Play**.
+   Rig aktif adalah `XR Origin (XR Rig)` dengan `XR Interaction Simulator`
+   (kontrol keyboard/mouse di Game view).
+2. **Titik awal** - pemain spawn di `START_POINT` (world 62, 1, 16) di atas
+   `PAD_StartPlatform`, menghadap pulau demonstrasi. Antara dek start dan pulau
+   demo terdapat celah +-4 m, jadi keduanya benar-benar terpisah.
+3. **Teleport ke area demonstrasi** - arahkan ray teleport ke lantai beton
+   `PAD_ConcreteFloor_4K` atau ke `TELEPORT_DemoAnchor`, lalu tekan tombol
+   teleport. Anchor berada di depan panggung dan otomatis menghadap ke model.
+4. **Tunjukkan model 3D** - sorot `MDL_Kenney_Conveyor`, `MDL_Kenney_Machine`,
+   `MDL_Kenney_RobotArm`, dan tiga roda gigi `PREF_Cog_Spin_01..03` yang
+   berputar (animasi `ANM_Cog_Spin` + `CTRL_Cog_Spin`).
+5. **Tunjukkan texture** - berjalan/teleport ke galeri texture yang terpisah
+   4.6 m di sisi barat panggung model: papan `BOARD_ConcreteBase` (base color
+   4K), `BOARD_ConcreteNormal` (normal map), dan `BOARD_KenneyColormap`
+   (palette Kenney), lengkap dengan label berukuran proporsional.
+6. **Audio 3D** - dekatkan/jauhkan kamera dari `AUDIO_3D_Mechanical`; volume
    mengecil sesuai jarak (rolloff Logarithmic).
-6. **Video 3D lokal** — arahkan pandangan ke `SCREEN_3DLocalVideo`; video
+7. **Video 3D lokal** - arahkan pandangan ke `SCREEN_3DLocalVideo`; video
    berputar otomatis dari file `.mp4` lokal (tidak butuh internet).
-7. **Grab** — arahkan ray interaktor ke `PROP_Grab_Cog`, tahan tombol grab,
+8. **Grab** - arahkan ray interaktor ke `PROP_Grab_Cog`, tahan tombol grab,
    lalu lempar/lepaskan.
-8. **Teleport** — gunakan ray teleport ke lantai `AREA1`–`AREA11`.
-9. **Particle System** — percikan pada `FX_MachineSpark` di area mesin.
-10. **Animasi** — roda gigi berputar karena `ANM_Cog_Spin` + `CTRL_Cog_Spin`
-    pada prefab.
+9. **Particle System** - percikan pada `FX_MachineSpark` di area mesin.
+10. **Kembali ke titik awal** - gunakan `TELEPORT_StartAnchor` yang berada di
+    `START_POINT` untuk kembali ke posisi awal.
 
 ---
 
 ## 7. Catatan Teknis
 
+- Area demonstrasi (`AREA_DEMONSTRASI`, `START_POINT`, papan texture, gapura,
+  teleport anchor) dibangun oleh `Assets/Editor/M09DemoArea.cs`
+  (menu `Tools > M09 > Build Demo Area`).
+- Perapian hierarki dilakukan oleh `Assets/Editor/M09TidyHierarchy.cs`
+  (menu `Tools > M09 > Tidy Scene Hierarchy`).
+- Pemisahan pulau demo dari gedung pabrik (pindah ke world `(50, 1, 16)`),
+  pemindahan `START_POINT`/XR Origin ke dek terpisah `(62, 1, 16)`, serta
+  pemisahan galeri texture dari panggung model dilakukan oleh
+  `Assets/Editor/M09SeparateDemo.cs` (menu `Tools > M09 > Separate Demo Area`).
 - Scene dibangun ulang secara idempoten oleh
   `Assets/Editor/LatihanM09Builder.cs` (menu batchmode
   `-executeMethod LatihanM09Builder.Build`).
@@ -183,3 +238,20 @@ di-rename menjadi `SCREEN_3DLocalVideo`.
   `loopTime = true`.
 - `measurements.json` dihasilkan ulang setiap kali builder dijalankan sehingga
   tabel optimasi selalu sinkron dengan kondisi impor terakhir.
+
+
+---
+
+## 8. Laporan PDF
+
+Draft laporan tersedia di `Assets/09_Docs/M09/LAPORAN_LATIHAN_M09.pdf` (dibuat
+otomatis, 4 halaman). Laporan berisi identitas, screenshot pengujian, tabel
+optimasi before/after, sumber aset & lisensi, serta ringkasan kriteria.
+
+- Generator: `Tools/laporan/build_report.py` (jalankan
+  `Tools/laporan/Build Laporan PDF.bat`).
+- Identitas: isi `Tools/laporan/identity.json` (`nama`, `nim`, `kelas`).
+- Screenshot: simpan ke `Assets/09_Docs/M09/Screenshots/` dengan nama
+  `01_particle.jpg`, `02_teleport.jpg`, `03_texture.jpg`, `04_model.jpg`,
+  `05_grab.jpg` (caption bisa diubah lewat `captions.json`), lalu build
+  ulang.

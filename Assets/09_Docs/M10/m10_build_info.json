@@ -1,0 +1,12 @@
+{
+  "unityVersion": "6000.3.24f1",
+  "scene": "Assets/00_Scenes/SCN_Optimasi_LightingLOD.unity",
+  "prefab": "Assets/03_Prefabs/PREF_Saw_LOD.prefab",
+  "lod0Tris": 4047,
+  "lod1Tris": 1996,
+  "lod2Tris": 677,
+  "lod1Percent": 49.3,
+  "lod2Percent": 16.7,
+  "instances": 12,
+  "stamp": "2026-12-14 09:54:31"
+}

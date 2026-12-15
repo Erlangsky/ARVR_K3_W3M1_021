@@ -654,9 +654,9 @@ public static class LatihanM09Builder
 
     static void WriteMeasurements(MeasureData data)
     {
-        var path = Path.Combine(Application.dataPath, "09_Docs", "measurements.json");
+        var path = Path.Combine(Application.dataPath, "09_Docs", "M09", "measurements.json");
         Directory.CreateDirectory(Path.GetDirectoryName(path));
         File.WriteAllText(path, JsonUtility.ToJson(data, true));
-        AssetDatabase.ImportAsset("Assets/09_Docs/measurements.json");
+        AssetDatabase.ImportAsset("Assets/09_Docs/M09/measurements.json");
     }
 }

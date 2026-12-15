@@ -1,0 +1,228 @@
+{
+    "stamp": "2026-12-14 10:27:23",
+    "scene": "Assets/00_Scenes/SCN_Optimasi_LightingLOD.unity",
+    "unityVersion": "6000.3.24f1",
+    "renderPipeline": "UniversalRenderPipelineAsset",
+    "cameraPose": "pos (5.5, 1.8, 17.5)  yaw 237.5  fov 60",
+    "cameraObject": "CAM_Uji_Performa",
+    "testObject": "Saw (Assets/04_Model/Simple Garage/Models/Saw.fbx)",
+    "instanceCount": 12,
+    "lodThresholds": "LOD0 >= 27% / LOD1 >= 17% / LOD2 >= 12% / Culled < 12%",
+    "lodTris": "LOD0 4047 tris / LOD1 1996 tris / LOD2 677 tris",
+    "dynamicObject": "Longboard (04_Model/Simple Garage/Models/Longboard.fbx), script M10_DynamicProp, non-static",
+    "dynamicLight": "LGT_Safety_Mixed (Spot, mode Mixed, shadows Soft)",
+    "lightProbeInfo": "Light Probe Group LPG_Safety, grid 6x3x6 = 108 probe",
+    "method": "Draw Calls/Batches/SetPass Calls/Tris/Verts dibaca dari UnityStats (jendela Stats) di Play Mode, rata-rata 60 frame per skenario, resolusi dan pose kamera identik. L1 = semua duplikat dipaksa LOD 0 (ForceLOD 0). L2 = LOD Group aktif normal.",
+    "scenarios": [
+        {
+            "id": "L1",
+            "label": "SEBELUM optimasi - 12 duplikat memakai LOD 0",
+            "state": "before",
+            "drawCalls": 523,
+            "batches": 523,
+            "setPassCalls": 89,
+            "triangles": 331544,
+            "vertices": 653079,
+            "shadowCasters": 134,
+            "frameTimeMs": 3.7029166221618654,
+            "fps": 270.057373046875,
+            "resolution": "1469x747",
+            "lod0": 12,
+            "lod1": 0,
+            "lod2": 0,
+            "culled": 0,
+            "screenshot": "Assets/09_Docs/M10/Screenshots/L1_LOD0_only.png",
+            "instances": [
+                {
+                    "name": "PROP_Saw_LOD_01",
+                    "distance": 11.399757385253907,
+                    "screenHeight": 0.10635626316070557,
+                    "level": 0,
+                    "world": "(-4.28, 1.00, 11.65)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_02",
+                    "distance": 10.438200950622559,
+                    "screenHeight": 0.11615368723869324,
+                    "level": 0,
+                    "world": "(-2.78, 1.00, 11.15)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_03",
+                    "distance": 10.98105239868164,
+                    "screenHeight": 0.11041159927845001,
+                    "level": 0,
+                    "world": "(-4.78, 1.00, 13.65)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_04",
+                    "distance": 8.751380920410157,
+                    "screenHeight": 0.13854220509529115,
+                    "level": 0,
+                    "world": "(-1.78, 1.00, 12.65)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_05",
+                    "distance": 8.976635932922364,
+                    "screenHeight": 0.1350656896829605,
+                    "level": 0,
+                    "world": "(-3.28, 1.00, 15.65)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_06",
+                    "distance": 8.261787414550782,
+                    "screenHeight": 0.14675220847129823,
+                    "level": 0,
+                    "world": "(0.22, 1.00, 11.15)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_07",
+                    "distance": 6.7855224609375,
+                    "screenHeight": 0.17867976427078248,
+                    "level": 0,
+                    "world": "(-1.28, 1.00, 17.65)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_08",
+                    "distance": 5.45164680480957,
+                    "screenHeight": 0.222398042678833,
+                    "level": 0,
+                    "world": "(2.22, 1.00, 13.15)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_09",
+                    "distance": 4.298672676086426,
+                    "screenHeight": 0.2820488214492798,
+                    "level": 0,
+                    "world": "(1.22, 1.00, 17.15)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_10",
+                    "distance": 6.399905204772949,
+                    "screenHeight": 0.1894458681344986,
+                    "level": 0,
+                    "world": "(4.72, 1.00, 11.15)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_11",
+                    "distance": 3.012652635574341,
+                    "screenHeight": 0.4024478495121002,
+                    "level": 0,
+                    "world": "(2.72, 1.00, 18.65)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_12",
+                    "distance": 3.918447256088257,
+                    "screenHeight": 0.30941733717918398,
+                    "level": 0,
+                    "world": "(6.22, 1.00, 13.65)"
+                }
+            ]
+        },
+        {
+            "id": "L2",
+            "label": "SESUDAH optimasi - LOD Group aktif (0 / 1 / 2 / Culled)",
+            "state": "after",
+            "drawCalls": 523,
+            "batches": 523,
+            "setPassCalls": 92,
+            "triangles": 304190,
+            "vertices": 557424,
+            "shadowCasters": 134,
+            "frameTimeMs": 3.669862985610962,
+            "fps": 272.4897155761719,
+            "resolution": "1469x747",
+            "lod0": 3,
+            "lod1": 3,
+            "lod2": 3,
+            "culled": 3,
+            "screenshot": "Assets/09_Docs/M10/Screenshots/L2_LOD_active.png",
+            "instances": [
+                {
+                    "name": "PROP_Saw_LOD_01",
+                    "distance": 11.399757385253907,
+                    "screenHeight": 0.10635626316070557,
+                    "level": 99,
+                    "world": "(-4.28, 1.00, 11.65)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_02",
+                    "distance": 10.438200950622559,
+                    "screenHeight": 0.11615368723869324,
+                    "level": 99,
+                    "world": "(-2.78, 1.00, 11.15)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_03",
+                    "distance": 10.98105239868164,
+                    "screenHeight": 0.11041159927845001,
+                    "level": 99,
+                    "world": "(-4.78, 1.00, 13.65)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_04",
+                    "distance": 8.751380920410157,
+                    "screenHeight": 0.13854220509529115,
+                    "level": 2,
+                    "world": "(-1.78, 1.00, 12.65)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_05",
+                    "distance": 8.976635932922364,
+                    "screenHeight": 0.1350656896829605,
+                    "level": 2,
+                    "world": "(-3.28, 1.00, 15.65)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_06",
+                    "distance": 8.261787414550782,
+                    "screenHeight": 0.14675220847129823,
+                    "level": 2,
+                    "world": "(0.22, 1.00, 11.15)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_07",
+                    "distance": 6.7855224609375,
+                    "screenHeight": 0.17867976427078248,
+                    "level": 1,
+                    "world": "(-1.28, 1.00, 17.65)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_08",
+                    "distance": 5.45164680480957,
+                    "screenHeight": 0.222398042678833,
+                    "level": 1,
+                    "world": "(2.22, 1.00, 13.15)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_09",
+                    "distance": 4.298672676086426,
+                    "screenHeight": 0.2820488214492798,
+                    "level": 0,
+                    "world": "(1.22, 1.00, 17.15)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_10",
+                    "distance": 6.399905204772949,
+                    "screenHeight": 0.1894458681344986,
+                    "level": 1,
+                    "world": "(4.72, 1.00, 11.15)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_11",
+                    "distance": 3.012652635574341,
+                    "screenHeight": 0.4024478495121002,
+                    "level": 0,
+                    "world": "(2.72, 1.00, 18.65)"
+                },
+                {
+                    "name": "PROP_Saw_LOD_12",
+                    "distance": 3.918447256088257,
+                    "screenHeight": 0.30941733717918398,
+                    "level": 0,
+                    "world": "(6.22, 1.00, 13.65)"
+                }
+            ]
+        }
+    ]
+}

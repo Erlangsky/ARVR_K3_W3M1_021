@@ -1,0 +1,20 @@
+{
+    "safetyPath": "ENVIRONMENT/Safety",
+    "lodGroupName": "LOD_Saw",
+    "captureCameraName": "CAM_Uji_Performa",
+    "shotFolder": "Assets/09_Docs/M10/Screenshots",
+    "metricsPath": "Assets/09_Docs/M10/m10_metrics.json",
+    "flagPath": "Assets/09_Docs/M10/m10_capture_done.flag",
+    "camX": 5.5,
+    "camY": 1.7999999523162842,
+    "camZ": 17.5,
+    "camYaw": 237.5,
+    "camPitch": -8.0,
+    "camFov": 60.0,
+    "warmupFrames": 30,
+    "sampleFrames": 60,
+    "lodTris": "LOD0 4047 tris / LOD1 1996 tris / LOD2 677 tris",
+    "dynamicObject": "Longboard (04_Model/Simple Garage/Models/Longboard.fbx), script M10_DynamicProp, non-static",
+    "dynamicLight": "LGT_Safety_Mixed (Spot, mode Mixed, shadows Soft)",
+    "lightProbeInfo": "Light Probe Group LPG_Safety, grid 6x3x6 = 108 probe"
+}
